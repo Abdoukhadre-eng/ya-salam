@@ -218,6 +218,12 @@ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .barre-bas .on{color:var(--vert)}
 .barre-bas .on span{background:#e4efe8}
 @media (prefers-color-scheme: dark){.barre-bas .on{color:var(--or)}.barre-bas .on span{background:#23382e}}
+/* Une seule nouvelle vidéo : image à gauche, titre à droite */
+.rangee .mini{width:100%;display:flex;gap:12px;align-items:center;background:var(--carte);border:1px solid var(--bord);border-radius:14px;padding:8px}
+.rangee .mini .vignette{width:46%;flex:none;border-radius:10px}
+.rangee .mini .txtm{min-width:0}
+.rangee .mini h3{font-size:14px;margin:0 0 4px;-webkit-line-clamp:3}
+.rangee .mini small{font-size:12px}
 </style>
 </head>
 <body>
@@ -248,7 +254,7 @@ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
         <b>Seydina Al Hassan Salam</b>
       </div>
     </div>
-    <div class="sect-ligne" id="nouvTitre"><h2 class="sect">🆕 Nouvelles vidéos</h2><button class="voir" data-s="Nouveautés" id="voirNouv">Tout voir ›</button></div>
+    <div class="sect-ligne" id="nouvTitre"><h2 class="sect">🆕 Nouvelle vidéo</h2><button class="voir" data-s="Nouveautés" id="voirNouv">Tout voir ›</button></div>
     <div class="rangee" id="nouv"></div>
     <h2 class="sect">Catégories</h2>
     <div class="tuiles" id="tuiles"><div class="compte">Chargement…</div></div>
@@ -462,12 +468,12 @@ function cleNom(nom){
 /* ---------- Accueil : raccourcis + catégories ---------- */
 function afficherAccueil(){
   const nbNew=videos.filter(estNouveau).length;
-  const recentes=[...videos].sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)).slice(0,10);
+  const recentes=[...videos].sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)).slice(0,1);
   $("voirNouv").dataset.s=nbNew?"Nouveautés":"Toutes";
   $("nouvTitre").hidden=$("nouv").hidden=!recentes.length;
   $("nouv").innerHTML=recentes.map(v=>{
     const a=analyser(v.lien), img=v.vignette||a.vignette;
-    return `<button class="mini" data-l="${esc(v.cle)}"><div class="vignette">${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">`:""}${estNouveau(v)?`<span class="badge-new">NOUVEAU</span>`:""}<span class="lecture">${v.lien?ICON_PLAY:ICON_CASQUE}</span></div><h3>${esc(v.titre)}</h3><small>${esc(v.categorie||"Autres")}${v.date?" · "+dateFR(v.date):""}</small></button>`;
+    return `<button class="mini" data-l="${esc(v.cle)}"><div class="vignette">${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">`:""}${estNouveau(v)?`<span class="badge-new">NOUVEAU</span>`:""}<span class="lecture">${v.lien?ICON_PLAY:ICON_CASQUE}</span></div><span class="txtm"><h3>${esc(v.titre)}</h3><small>${esc(v.categorie||"Autres")}${v.date?" · "+dateFR(v.date):""}</small></span></button>`;
   }).join("");
   const compte={}; videos.forEach(v=>{ const c=v.categorie||"Autres"; compte[c]=(compte[c]||0)+1; });
   const cats=[...CATEGORIES.filter(c=>compte[c.nom]), ...Object.keys(compte).filter(n=>!CATEGORIES.some(c=>c.nom===n)).sort().map(n=>({nom:n,ico:"📂"}))];
