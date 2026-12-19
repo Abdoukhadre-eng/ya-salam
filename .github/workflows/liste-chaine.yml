@@ -1,0 +1,24 @@
+name: Liste complète de la chaîne (une fois)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q yt-dlp
+      - name: Lister toutes les vidéos de la chaîne
+        run: |
+          for t in videos shorts streams; do
+            yt-dlp --flat-playlist --print "%(id)s	%(title)s" "https://www.youtube.com/@yasalamoutv/$t" >> chaine.tsv || true
+          done
+          sort -u chaine.tsv -o scripts/chaine-complete.tsv; wc -l scripts/chaine-complete.tsv
+      - run: |
+          git config user.name "Ya Salam (robot)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/chaine-complete.tsv && git commit -m "Liste complète de la chaîne" && git pull --rebase -q && git push || true
