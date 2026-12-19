@@ -11,7 +11,7 @@ FICHIER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "videos
 UA = {"User-Agent": "Mozilla/5.0 (YaSalam bot)", "Accept-Language": "fr"}
 
 CATEGORIES = [  # (mots dans le titre, catégorie) — le premier qui correspond gagne
-    (r"t[ée]moign", "Témoignages"),
+    (r"t[ée]m[oô]i?gn", "Témoignages"),
     (r"magal|ziar|ziarra|kazu|kaz[ou]", "Magal & Ziar"),
     (r"wolofal|khassa|xassa|xassida|khassida|qasida|qassida|zikr|kourel|chant", "Wolofal & Khassaïdes"),
     (r"discours|wakh?tan|waxtaan|conf[ée]rence|causerie|sermon|khoutba|serigne .* parle", "Discours & Wakhtan"),
@@ -30,7 +30,7 @@ def categorie(titre):
     return "Autres"
 
 def temoin(titre):
-    m = re.search(r"t[ée]moignage\s+(?:de|d['’]|du|des)\s*(.+?)\s+sur\b", titre, re.I)
+    m = re.search(r"t[ée]m[oô]i?gnage\s+(?:de|d['’]|du|des)\s*(.+?)\s+sur\b", titre, re.I)
     return m.group(1).strip(" -:") if m else ""
 
 def id_chaine(donnees):
