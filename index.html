@@ -300,7 +300,22 @@ function parseCSV(txt){
 }
 const norm=s=>(s||"").toString().normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
 
+/* Vidéos YouTube ajoutées automatiquement par le robot GitHub (videos-auto.json).
+   Une vidéo déjà présente dans le Sheet n'est pas ajoutée deux fois : le Sheet gagne. */
+const idYT=l=>{const m=(l||"").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:l;};
 async function chargerVideos(){
+  const [feuille,auto]=await Promise.allSettled([chargerSheet(),
+    fetch("videos-auto.json",{cache:"no-store"}).then(r=>r.ok?r.json():{videos:[]})]);
+  if(feuille.status!=="fulfilled"&&auto.status!=="fulfilled") throw feuille.reason;
+  const liste=feuille.status==="fulfilled"?feuille.value:[];
+  const vus=new Set(liste.map(v=>idYT(v.lien)));
+  const plus=(auto.status==="fulfilled"&&auto.value.videos||[])
+    .filter(v=>v.lien&&!vus.has(idYT(v.lien)))
+    .map(v=>({titre:v.titre||"",temoin:v.temoin||"",categorie:v.categorie||"Autres",date:v.date||"",
+              lien:v.lien,vignette:"",fichier:"",audio:"",cle:v.lien}));
+  return liste.concat(plus);
+}
+async function chargerSheet(){
   if(!SHEET_ID) return EXEMPLES;
   const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(ONGLET)}`;
   const rep=await fetch(url,{cache:"no-store"});
