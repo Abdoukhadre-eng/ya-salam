@@ -1,4 +1,4 @@
-const CACHE = "ya-salam-v19";
+const CACHE = "ya-salam-v20";
 const FICHIERS = ["./", "index.html", "manifest.json", "ys-icon-192.png", "ys-icon-512.png", "seydina.jpg", "logo.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

@@ -707,5 +707,40 @@ function ouvrirDepuisLien(){
 }
 addEventListener("hashchange",ouvrirDepuisLien);
 </script>
+<!-- Annonce unique : TikTok et Instagram -->
+<style>
+#annonce{position:fixed;inset:0;z-index:999;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45);padding:16px}
+#annonce.on{display:flex;animation:anF .25s ease}
+#annonce .boite{width:100%;max-width:420px;background:#fff;border-radius:22px;padding:22px 20px 18px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3);animation:anM .3s ease}
+#annonce h3{margin:6px 0 6px;color:#0f3d2e;font-size:19px}
+#annonce p{margin:0 0 16px;color:#46564f;font-size:14.5px;line-height:1.45}
+#annonce .reseaux{justify-content:center;margin:0 0 14px}
+#annonce .plus{background:none;border:0;color:#6b7a73;font-size:14px;padding:6px 12px;cursor:pointer}
+#annonce .nv{display:inline-block;background:#f4e3a1;color:#7a5b00;font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px}
+@keyframes anF{from{opacity:0}}@keyframes anM{from{transform:translateY(40px)}}
+</style>
+<div id="annonce" role="dialog" aria-modal="true" aria-labelledby="anTitre">
+  <div class="boite">
+    <span class="nv">🆕 NOUVEAU</span>
+    <h3 id="anTitre">Ya Salamou TV sur TikTok et Instagram</h3>
+    <p>Retrouvez aussi nos vidéos sur TikTok et Instagram. Touchez un bouton pour vous abonner.</p>
+    <div class="reseaux" id="anBoutons"></div>
+    <button class="plus" id="anFermer">Plus tard</button>
+  </div>
+</div>
+<script>
+(function(){
+  const CLE="ys_annonce_reseaux_1";
+  if(lire(CLE)) return;
+  const a=document.getElementById("annonce");
+  document.querySelectorAll(".hero .reseaux a").forEach(x=>{
+    const c=x.cloneNode(true); c.addEventListener("click",fermer); document.getElementById("anBoutons").appendChild(c);
+  });
+  function fermer(){ a.classList.remove("on"); ecrire(CLE,1); }
+  document.getElementById("anFermer").onclick=fermer;
+  a.addEventListener("click",e=>{ if(e.target===a) fermer(); });
+  setTimeout(()=>a.classList.add("on"),1800);
+})();
+</script>
 </body>
 </html>
