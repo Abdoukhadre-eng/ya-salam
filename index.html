@@ -203,7 +203,7 @@ footer b{color:var(--texte)}
       <div>
         <small>Témoignages, discours et wolofal sur</small>
         <b>Seydina Al Hassan Salam</b>
-        <span id="heroCompte"></span>
+        <span id="heroCompte" hidden></span>
         <div class="reseaux"><a class="tiktok" href="https://www.tiktok.com/@yasalamoutv" target="_blank" rel="noopener" aria-label="Suivre Ya Salamou TV sur TikTok"><svg viewBox="0 0 24 24"><path fill="#25F4EE" d="M9.5 9.6v-1A7 7 0 0 0 3 15.5a7 7 0 0 0 11.3 5.5A7 7 0 0 1 9.5 9.6z"/><path fill="#FE2C55" d="M17.3 4.7A4.9 4.9 0 0 1 16 1.5h-1.2a5 5 0 0 0 2.5 3.2zM9.5 12.9a3.2 3.2 0 0 0-1.5 6 3.2 3.2 0 0 1 2.7-5.9v-3.4h-1.2v3.3zM20.9 7.6v3.3a9 9 0 0 1-5.2-1.7v7.6A7 7 0 0 1 4.6 21a7 7 0 0 0 12.3-4.6V8.9a9 9 0 0 0 5.2 1.7V7.7a5 5 0 0 1-1.2-.1z"/><path fill="#fff" d="M15.7 9.2a9 9 0 0 0 5.2 1.7V7.6a5.2 5.2 0 0 1-3.6-2.9 5 5 0 0 1-2.5-3.2h-3.4v14.9a3.2 3.2 0 0 1-5.7 1.9 3.2 3.2 0 0 1 2.8-5.8V9.6a7 7 0 0 0-4.8 11.4 7 7 0 0 0 11.9-4.6z"/></svg>TikTok</a>
         <a class="tiktok insta" href="https://www.instagram.com/ya_salamou_ty/" target="_blank" rel="noopener" aria-label="Suivre Ya Salamou TV sur Instagram"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>Instagram</a></div>
       </div>
@@ -409,10 +409,10 @@ function cleNom(nom){
 /* ---------- Accueil : raccourcis + catégories ---------- */
 function afficherAccueil(){
   const nbNew=videos.filter(estNouveau).length, nbFav=videos.filter(v=>favoris.has(v.cle)).length, nbAud=videos.filter(v=>v.audio).length;
-  $("heroCompte").textContent=videos.length?`${videos.length} vidéos à regarder et partager`:"";
+  $("heroCompte").textContent="";
   $("raccourcis").innerHTML=
     `<button class="raccourci or" data-s="Découvrir"><span>✨</span>Découvrir</button>`+
-    `<button class="raccourci" data-s="Toutes"><span>▶️</span>Toutes (${videos.length})</button>`+
+    `<button class="raccourci" data-s="Toutes"><span>▶️</span>Toutes</button>`+
     (nbNew?`<button class="raccourci" data-s="Nouveautés"><span>🆕</span>Nouveautés (${nbNew})</button>`:"")+
     `<button class="raccourci" data-s="Favoris"><span>♥</span>Favoris${nbFav?` (${nbFav})`:""}</button>`+
     (nbAud?`<button class="raccourci" data-s="Audios"><span>🎧</span>Audios (${nbAud})</button>`:"");
