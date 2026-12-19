@@ -177,6 +177,47 @@ main{max-width:1132px;margin:0 auto;padding:8px 16px 40px}
 [hidden]{display:none!important}
 footer{text-align:center;font-size:12.5px;color:var(--doux);padding:24px 16px calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--bord)}
 footer b{color:var(--texte)}
+
+/* ===== Nouvel accueil (un seul écran) ===== */
+header{padding:calc(12px + env(safe-area-inset-top)) 14px 12px}
+.logo-img{height:44px}
+.haut .btnHaut{margin-left:0}
+#btnLoupe{margin-left:auto}
+.recherche{margin-top:10px}
+.hero{gap:12px;margin:12px 0 0;padding:10px 12px;border-radius:16px}
+.hero img{width:56px;height:56px;border-width:2.5px}
+.hero small{font-size:11.5px}
+.hero b{font-size:20px}
+.sect-ligne{display:flex;justify-content:space-between;align-items:baseline}
+.sect{font-size:21px;margin:16px 0 8px}
+.voir{border:0;background:none;color:var(--vert2);font-weight:600;font-size:13.5px;padding:4px 0}
+@media (prefers-color-scheme: dark){.voir{color:var(--or)}}
+.rangee{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0;padding:0 0 4px;scrollbar-width:none}
+.rangee::-webkit-scrollbar{display:none}
+.mini{flex:none;width:min(46vw,200px);scroll-snap-align:start;border:0;background:none;padding:0;text-align:left;color:var(--texte)}
+.mini .vignette{border-radius:12px;aspect-ratio:16/9}
+.mini .vignette .lecture{width:40px;height:40px}
+.mini .vignette .lecture svg{width:14px}
+.mini h3{margin:6px 0 2px;font-size:12.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mini small{font-size:11px;color:var(--doux)}
+.tuiles{grid-template-columns:1fr 1fr;gap:8px}
+.tuile,.tuile.t0{grid-column:auto;min-height:0;padding:12px;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;border-radius:12px;background:linear-gradient(140deg,var(--vert),var(--vert2))}
+.tuile .ico{position:static;font-size:22px;flex:none}
+.tuile .txt{display:flex;flex-direction:column;min-width:0}
+.tuile b{font-size:13.5px;line-height:1.2}
+.tuile small{font-size:11.5px;margin-top:2px}
+.suivre-bloc{margin:16px 0 4px;background:var(--carte);border:1px solid var(--bord);border-radius:16px;padding:12px;text-align:center}
+.suivre-bloc p{margin:0 0 9px;font-weight:600;font-size:14px;color:var(--vert)}
+@media (prefers-color-scheme: dark){.suivre-bloc p{color:var(--or)}}
+.suivre-bloc .reseaux{justify-content:center;margin:0}
+main{padding-bottom:16px}
+footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.barre-bas{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;background:var(--carte);border-top:1px solid var(--bord);padding:6px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.barre-bas button{flex:1;border:0;background:none;color:var(--doux);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 0}
+.barre-bas span{font-size:20px;line-height:1.3;padding:1px 16px;border-radius:999px}
+.barre-bas .on{color:var(--vert)}
+.barre-bas .on span{background:#e4efe8}
+@media (prefers-color-scheme: dark){.barre-bas .on{color:var(--or)}.barre-bas .on span{background:#23382e}}
 </style>
 </head>
 <body>
@@ -186,14 +227,14 @@ footer b{color:var(--texte)}
     <img class="logo-img" src="logo.png" alt="Ya Salamou TV">
     <div class="titre">
       <h1>Ya Salam</h1>
-      <p>Témoignages sur Seydina Al Hassan Salam</p>
     </div>
     <button id="btnInstaller">Installer</button>
+    <button class="btnHaut" id="btnLoupe" aria-label="Rechercher"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     <button class="btnHaut" id="btnPropos" aria-label="À propos"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
   </div>
-  <div class="recherche">
+  <div class="recherche" id="zoneRech" hidden>
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-    <input id="q" type="search" placeholder="Rechercher dans toutes les vidéos…" autocomplete="off">
+    <input id="q" type="search" placeholder="Rechercher une vidéo, un témoin…" autocomplete="off">
   </div>
 </header>
 
@@ -203,17 +244,19 @@ footer b{color:var(--texte)}
     <div class="hero">
       <img src="seydina.jpg" alt="Seydina Al Hassan Salam">
       <div>
-        <small>Témoignages, discours et wolofal sur</small>
+        <small>Témoignages et discours sur</small>
         <b>Seydina Al Hassan Salam</b>
-        <span id="heroCompte" hidden></span>
-        <p class="suivre">👇 Cliquez ici pour nous suivre sur TikTok ou Instagram</p>
-        <div class="reseaux"><a class="tiktok" href="https://www.tiktok.com/@yasalamoutv" target="_blank" rel="noopener" aria-label="Suivre Ya Salamou TV sur TikTok"><svg viewBox="0 0 24 24"><path fill="#25F4EE" d="M9.5 9.6v-1A7 7 0 0 0 3 15.5a7 7 0 0 0 11.3 5.5A7 7 0 0 1 9.5 9.6z"/><path fill="#FE2C55" d="M17.3 4.7A4.9 4.9 0 0 1 16 1.5h-1.2a5 5 0 0 0 2.5 3.2zM9.5 12.9a3.2 3.2 0 0 0-1.5 6 3.2 3.2 0 0 1 2.7-5.9v-3.4h-1.2v3.3zM20.9 7.6v3.3a9 9 0 0 1-5.2-1.7v7.6A7 7 0 0 1 4.6 21a7 7 0 0 0 12.3-4.6V8.9a9 9 0 0 0 5.2 1.7V7.7a5 5 0 0 1-1.2-.1z"/><path fill="#fff" d="M15.7 9.2a9 9 0 0 0 5.2 1.7V7.6a5.2 5.2 0 0 1-3.6-2.9 5 5 0 0 1-2.5-3.2h-3.4v14.9a3.2 3.2 0 0 1-5.7 1.9 3.2 3.2 0 0 1 2.8-5.8V9.6a7 7 0 0 0-4.8 11.4 7 7 0 0 0 11.9-4.6z"/></svg>TikTok</a>
-        <a class="tiktok insta" href="https://www.instagram.com/ya_salamou_ty/" target="_blank" rel="noopener" aria-label="Suivre Ya Salamou TV sur Instagram"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>Instagram</a></div>
       </div>
     </div>
-    <div class="raccourcis" id="raccourcis"></div>
+    <div class="sect-ligne" id="nouvTitre"><h2 class="sect">🆕 Nouvelles vidéos</h2><button class="voir" data-s="Nouveautés" id="voirNouv">Tout voir ›</button></div>
+    <div class="rangee" id="nouv"></div>
     <h2 class="sect">Catégories</h2>
     <div class="tuiles" id="tuiles"><div class="compte">Chargement…</div></div>
+    <div class="suivre-bloc">
+      <p>👇 Suivez Ya Salamou TV sur les réseaux</p>
+      <div class="reseaux"><a class="tiktok" href="https://www.tiktok.com/@yasalamoutv" target="_blank" rel="noopener" aria-label="Suivre Ya Salamou TV sur TikTok"><svg viewBox="0 0 24 24"><path fill="#25F4EE" d="M9.5 9.6v-1A7 7 0 0 0 3 15.5a7 7 0 0 0 11.3 5.5A7 7 0 0 1 9.5 9.6z"/><path fill="#FE2C55" d="M17.3 4.7A4.9 4.9 0 0 1 16 1.5h-1.2a5 5 0 0 0 2.5 3.2zM9.5 12.9a3.2 3.2 0 0 0-1.5 6 3.2 3.2 0 0 1 2.7-5.9v-3.4h-1.2v3.3zM20.9 7.6v3.3a9 9 0 0 1-5.2-1.7v7.6A7 7 0 0 1 4.6 21a7 7 0 0 0 12.3-4.6V8.9a9 9 0 0 0 5.2 1.7V7.7a5 5 0 0 1-1.2-.1z"/><path fill="#fff" d="M15.7 9.2a9 9 0 0 0 5.2 1.7V7.6a5.2 5.2 0 0 1-3.6-2.9 5 5 0 0 1-2.5-3.2h-3.4v14.9a3.2 3.2 0 0 1-5.7 1.9 3.2 3.2 0 0 1 2.8-5.8V9.6a7 7 0 0 0-4.8 11.4 7 7 0 0 0 11.9-4.6z"/></svg>TikTok</a>
+        <a class="tiktok insta" href="https://www.instagram.com/ya_salamou_ty/" target="_blank" rel="noopener" aria-label="Suivre Ya Salamou TV sur Instagram"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>Instagram</a></div>
+    </div>
   </section>
 
   <!-- Liste d'une catégorie -->
@@ -244,6 +287,13 @@ footer b{color:var(--texte)}
 <footer>
   Conçu et développé par <b>Abdoukhadre Boye</b>
 </footer>
+
+<nav class="barre-bas" id="barreBas">
+  <button data-nav="accueil" class="on"><span>🏠</span>Accueil</button>
+  <button data-nav="Toutes"><span>▶️</span>Toutes</button>
+  <button data-nav="Découvrir"><span>✨</span>Découvrir</button>
+  <button data-nav="Favoris"><span>♥</span>Favoris</button>
+</nav>
 
 <!-- À propos -->
 <div class="propos" id="propos" role="dialog" aria-modal="true">
@@ -411,18 +461,23 @@ function cleNom(nom){
 
 /* ---------- Accueil : raccourcis + catégories ---------- */
 function afficherAccueil(){
-  const nbNew=videos.filter(estNouveau).length, nbFav=videos.filter(v=>favoris.has(v.cle)).length, nbAud=videos.filter(v=>v.audio).length;
-  $("heroCompte").textContent="";
-  $("raccourcis").innerHTML=
-    `<button class="raccourci or" data-s="Découvrir"><span>✨</span>Découvrir</button>`+
-    `<button class="raccourci" data-s="Toutes"><span>▶️</span>Toutes</button>`+
-    (nbNew?`<button class="raccourci" data-s="Nouveautés"><span>🆕</span>Nouveautés (${nbNew})</button>`:"")+
-    `<button class="raccourci" data-s="Favoris"><span>♥</span>Favoris${nbFav?` (${nbFav})`:""}</button>`+
-    (nbAud?`<button class="raccourci" data-s="Audios"><span>🎧</span>Audios (${nbAud})</button>`:"");
+  const nbNew=videos.filter(estNouveau).length;
+  const recentes=[...videos].sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)).slice(0,10);
+  $("voirNouv").dataset.s=nbNew?"Nouveautés":"Toutes";
+  $("nouvTitre").hidden=$("nouv").hidden=!recentes.length;
+  $("nouv").innerHTML=recentes.map(v=>{
+    const a=analyser(v.lien), img=v.vignette||a.vignette;
+    return `<button class="mini" data-l="${esc(v.cle)}"><div class="vignette">${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">`:""}${estNouveau(v)?`<span class="badge-new">NOUVEAU</span>`:""}<span class="lecture">${v.lien?ICON_PLAY:ICON_CASQUE}</span></div><h3>${esc(v.titre)}</h3><small>${esc(v.categorie||"Autres")}${v.date?" · "+dateFR(v.date):""}</small></button>`;
+  }).join("");
   const compte={}; videos.forEach(v=>{ const c=v.categorie||"Autres"; compte[c]=(compte[c]||0)+1; });
   const cats=[...CATEGORIES.filter(c=>compte[c.nom]), ...Object.keys(compte).filter(n=>!CATEGORIES.some(c=>c.nom===n)).sort().map(n=>({nom:n,ico:"📂"}))];
-  $("tuiles").innerHTML=cats.length?cats.map((c,i)=>`<button class="tuile${i===0?" t0":""}" data-s="${esc(c.nom)}"><span class="ico">${c.ico}</span><b>${esc(c.nom)}</b><small>${compte[c.nom]} vidéo${compte[c.nom]>1?"s":""}</small></button>`).join("")
+  $("tuiles").innerHTML=cats.length?cats.map(c=>`<button class="tuile" data-s="${esc(c.nom)}"><span class="ico">${c.ico}</span><span class="txt"><b>${esc(c.nom)}</b><small>${compte[c.nom]} vidéo${compte[c.nom]>1?"s":""}</small></span></button>`).join("")
     :`<div class="compte">Aucune vidéo pour l'instant.</div>`;
+  marquerNav();
+}
+function marquerNav(){
+  const actif=vue==="accueil"?"accueil":section;
+  document.querySelectorAll("#barreBas button").forEach(b=>b.classList.toggle("on",b.dataset.nav===actif));
 }
 
 /* ---------- Vidéos de la section en cours ---------- */
@@ -446,11 +501,12 @@ function ouvrirSection(nom){
   tri=(nom==="Témoignages")?"nom":"recent";
   $("tri").value=tri; $("qt").value="";
   $("vAccueil").hidden=true; $("vListe").hidden=false;
-  afficher(); scrollTo({top:0});
+  afficher(); marquerNav(); scrollTo({top:0});
 }
 function retourAccueil(){
   vue="accueil"; section=""; $("vListe").hidden=true; $("vAccueil").hidden=false;
   fermerSugg(); afficherAccueil(); scrollTo({top:0});
+  if(!$("q").value) $("zoneRech").hidden=true;
 }
 
 /* ---------- Liste ---------- */
@@ -626,7 +682,24 @@ $("grille").addEventListener("click",e=>{
   if(c){ const v=videos.find(x=>x.cle===c.dataset.l); ouvrir(v, section==="Audios"||!v.lien?"audio":"video"); }
 });
 $("vAccueil").addEventListener("click",e=>{
+  const m=e.target.closest(".mini");
+  if(m){ const v=videos.find(x=>x.cle===m.dataset.l); if(v) ouvrir(v, v.lien?"video":"audio"); return; }
   const b=e.target.closest("[data-s]"); if(b) ouvrirSection(b.dataset.s);
+});
+$("btnLoupe").onclick=()=>{
+  const z=$("zoneRech");
+  if(z.hidden){ z.hidden=false; $("q").focus(); }
+  else if(!$("q").value){ z.hidden=true; }
+  else $("q").focus();
+};
+$("barreBas").addEventListener("click",e=>{
+  const b=e.target.closest("[data-nav]"); if(!b) return;
+  const n=b.dataset.nav;
+  if(n==="accueil"){ if(vue==="liste") history.back(); else scrollTo({top:0,behavior:"smooth"}); return; }
+  if(n==="Découvrir") return ouvrirSection("Découvrir");
+  if(vue==="liste"&&section===n) return scrollTo({top:0,behavior:"smooth"});
+  if(section==="Recherche"){ $("q").value=""; recherche=""; $("zoneRech").hidden=true; }
+  ouvrirSection(n);
 });
 $("retour").onclick=()=>history.back();
 $("q").addEventListener("input",e=>{
@@ -669,7 +742,7 @@ function ouvrirPropos(){
     </div>
     ${wa}
     <h3>Comment l'utiliser</h3>
-    <p>Choisissez une <b>catégorie</b> sur l'écran d'accueil. Dans une catégorie, tapez les premières lettres d'un <b>nom</b> (par exemple « Ah » pour Ahmadou) : l'application propose aussitôt les témoins correspondants. La barre du haut cherche dans toutes les vidéos. Touchez le <b>♥</b> pour garder une vidéo dans vos favoris.</p>
+    <p>Choisissez une <b>catégorie</b> sur l'écran d'accueil. Dans une catégorie, tapez les premières lettres d'un <b>nom</b> (par exemple « Ah » pour Ahmadou) : l'application propose aussitôt les témoins correspondants. La <b>loupe 🔍</b> en haut cherche dans toutes les vidéos. Touchez le <b>♥</b> pour garder une vidéo dans vos favoris.</p>
     <p><b>✨ Découvrir</b> ouvre un témoignage au hasard parmi ceux que vous n'avez pas encore vus. Les vidéos regardées portent la marque <b>✓ Vue</b>, les plus récentes l'étiquette <b>NOUVEAU</b>.</p>
     <p><b>Partager</b> envoie un lien qui ouvre directement la bonne vidéo dans l'application.</p>
     <p class="credit">Conçu et développé par <b>Abdoukhadre Boye</b></p>`;
@@ -736,7 +809,7 @@ addEventListener("hashchange",ouvrirDepuisLien);
   const CLE="ys_annonce_reseaux_1";
   if(lire(CLE)) return;
   const a=document.getElementById("annonce");
-  document.querySelectorAll(".hero .reseaux a").forEach(x=>{
+  document.querySelectorAll(".suivre-bloc .reseaux a").forEach(x=>{
     const c=x.cloneNode(true); c.addEventListener("click",fermer); document.getElementById("anBoutons").appendChild(c);
   });
   function fermer(){ a.classList.remove("on"); ecrire(CLE,1); }
