@@ -201,7 +201,7 @@ footer b{color:var(--texte)}
         <small>Témoignages, discours et wolofal sur</small>
         <b>Seydina Al Hassan Salam</b>
         <span id="heroCompte"></span>
-        <a class="tiktok" id="btnTiktok" href="https://www.tiktok.com/@yasalamoutv" target="_blank" rel="noopener" aria-label="Suivre Ya Salamou TV sur TikTok"><svg viewBox="0 0 24 24"><path fill="#25F4EE" d="M9.5 9.6v-1A7 7 0 0 0 3 15.5a7 7 0 0 0 11.3 5.5A7 7 0 0 1 9.5 9.6z"/><path fill="#FE2C55" d="M17.3 4.7A4.9 4.9 0 0 1 16 1.5h-1.2a5 5 0 0 0 2.5 3.2zM9.5 12.9a3.2 3.2 0 0 0-1.5 6 3.2 3.2 0 0 1 2.7-5.9v-3.4h-1.2v3.3zM20.9 7.6v3.3a9 9 0 0 1-5.2-1.7v7.6A7 7 0 0 1 4.6 21a7 7 0 0 0 12.3-4.6V8.9a9 9 0 0 0 5.2 1.7V7.7a5 5 0 0 1-1.2-.1z"/><path fill="#fff" d="M15.7 9.2a9 9 0 0 0 5.2 1.7V7.6a5.2 5.2 0 0 1-3.6-2.9 5 5 0 0 1-2.5-3.2h-3.4v14.9a3.2 3.2 0 0 1-5.7 1.9 3.2 3.2 0 0 1 2.8-5.8V9.6a7 7 0 0 0-4.8 11.4 7 7 0 0 0 11.9-4.6z"/></svg>Suivre sur TikTok</a>
+        <a class="tiktok" href="https://www.tiktok.com/@yasalamoutv" target="_blank" rel="noopener" aria-label="Suivre Ya Salamou TV sur TikTok"><svg viewBox="0 0 24 24"><path fill="#25F4EE" d="M9.5 9.6v-1A7 7 0 0 0 3 15.5a7 7 0 0 0 11.3 5.5A7 7 0 0 1 9.5 9.6z"/><path fill="#FE2C55" d="M17.3 4.7A4.9 4.9 0 0 1 16 1.5h-1.2a5 5 0 0 0 2.5 3.2zM9.5 12.9a3.2 3.2 0 0 0-1.5 6 3.2 3.2 0 0 1 2.7-5.9v-3.4h-1.2v3.3zM20.9 7.6v3.3a9 9 0 0 1-5.2-1.7v7.6A7 7 0 0 1 4.6 21a7 7 0 0 0 12.3-4.6V8.9a9 9 0 0 0 5.2 1.7V7.7a5 5 0 0 1-1.2-.1z"/><path fill="#fff" d="M15.7 9.2a9 9 0 0 0 5.2 1.7V7.6a5.2 5.2 0 0 1-3.6-2.9 5 5 0 0 1-2.5-3.2h-3.4v14.9a3.2 3.2 0 0 1-5.7 1.9 3.2 3.2 0 0 1 2.8-5.8V9.6a7 7 0 0 0-4.8 11.4 7 7 0 0 0 11.9-4.6z"/></svg>Suivre sur TikTok</a>
       </div>
     </div>
     <div class="raccourcis" id="raccourcis"></div>
@@ -687,19 +687,6 @@ function ouvrirDepuisLien(){
   if(v) ouvrir(v, v.lien?"video":"audio");
 }
 addEventListener("hashchange",ouvrirDepuisLien);
-</script>
-<script>
-/* Bouton TikTok : sur Android, ouvrir dans Chrome (et non dans l'application TikTok) */
-(function(){
-  var b=document.getElementById("btnTiktok"); if(!b) return;
-  var url="https://www.tiktok.com/@yasalamoutv";
-  b.addEventListener("click",function(e){
-    if(/Android/i.test(navigator.userAgent)){
-      e.preventDefault();
-      location.href="intent://www.tiktok.com/@yasalamoutv#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(url)+";end";
-    }
-  });
-})();
 </script>
 </body>
 </html>
